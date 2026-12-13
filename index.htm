@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy QQBot 官网</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      margin: 0;
+      color: #1a1a1a;
+      line-height: 1.8;
+      background: #fafafa;
+    }
+    header {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2.6rem; margin: 0 0 0.8rem; }
+    header p { font-size: 1.15rem; margin: 0; opacity: 0.92; }
+    .download-btn {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.9rem 2.2rem;
+      background: #fff;
+      color: #2563eb;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      transition: transform 0.15s;
+    }
+    .download-btn:hover { transform: translateY(-2px); }
+    main { max-width: 860px; margin: 0 auto; padding: 3rem 1.5rem; }
+    section { margin-bottom: 2.8rem; }
+    h2 {
+      font-size: 1.4rem;
+      border-left: 5px solid #2563eb;
+      padding-left: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    ul { padding-left: 1.4rem; }
+    li { margin-bottom: 0.55rem; }
+    code {
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      font-size: 0.92em;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+      margin-top: 1rem;
+    }
+    .note {
+      background: #fff8e1;
+      border-left: 4px solid #f59e0b;
+      padding: 0.9rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.95em;
+      margin-top: 1.2rem;
+    }
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: #888;
+      font-size: 0.9rem;
+      border-top: 1px solid #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Happy QQBot</h1>
+    <p>一个会像人一样记忆、能接入免费大模型的 QQ 机器人</p>
+    <a class="download-btn" href="./release.jar" download>下载 release.jar</a>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>它是什么</h2>
+      <p>Happy QQBot 是一个运行在 QQ 上的智能机器人。它最特别的地方在于：<strong>它会记住你</strong>。它不是那种每次对话都从零开始的机器人，而是会随着聊天逐渐积累记忆，慢慢变成更懂你的存在。</p>
+    </section>
+
+    <section>
+      <h2>记忆机制</h2>
+      <p>记忆是一个抽象的概念。当机器人新增一条记忆时，这条记忆会被写入数据库，初始记忆强度为 <code>30</code>。</p>
+      <div class="card">
+        <ul>
+          <li>每当用户提起这条记忆，强度 <code>+1</code>；</li>
+          <li>一天没有被提起，强度 <code>-1</code>；</li>
+          <li>当强度达到 <code>40</code>，它就升级为<strong>长期记忆</strong>，更难被遗忘。</li>
+        </ul>
+      </div>
+      <p>这样，经常被聊到的事情会越来越牢固，而被冷落的事情会慢慢淡出，和人的记忆方式很像。</p>
+    </section>
+
+    <section>
+      <h2>接入免费大模型</h2>
+      <p>Happy QQBot 会自动请求免费的 GLM 模型，让回复更聪明、更自然：</p>
+      <div class="card">
+        <ul>
+          <li>填入你的 API Key；</li>
+          <li>机器人自动请求 <code>GLM-4-Flash</code>；</li>
+          <li>把模型回复发送回 QQ 机器人中。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>跨平台运行</h2>
+      <p>Happy QQBot 在各大操作系统上都能运行，<strong>只要你的电脑装有 Java Runtime</strong> 即可。Windows、macOS、Linux 都不在话下。</p>
+    </section>
+
+    <section>
+      <h2>一键编译</h2>
+      <p>项目支持一键编译，无需复杂配置。编译完成后即可得到可运行的 <code>release.jar</code>，直接启动使用。</p>
+    </section>
+
+    <section>
+      <h2>下载与运行</h2>
+      <p>点击下方按钮即可下载最新构建的 <code>Release</code>：</p>
+      <a class="download-btn" style="background:#2563eb;color:#fff;box-shadow:none;" href="./release.jar" download>下载 release.jar</a>
+      <div class="note">
+      在运行前安装好 Java Runtime。下载后可通过 <code>java -jar release.jar</code> 启动。
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Happy QQBot · 会记忆的 QQ 机器人
+  </footer>
+
+</body>
+</html>
